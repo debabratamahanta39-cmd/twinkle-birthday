@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Twinkle</title>
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: Georgia, serif;
+  background: linear-gradient(135deg,#ffd6e7,#fff0d5,#e8ddff);
+  color: #773d60;
+}
+.card {
+  background: #ffffffdf;
+  margin: 20px;
+  padding: 30px 22px;
+  border-radius: 25px;
+  box-shadow: 0 10px 35px #ad699b44;
+  max-width: 430px;
+}
+h1 { color: #d84d8a; }
+p { line-height: 1.8; }
+button {
+  background: #d84d8a;
+  color: white;
+  border: 0;
+  padding: 14px 25px;
+  border-radius: 30px;
+  font-size: 17px;
+}
+#message { display: none; }
+</style>
+</head>
+<body>
+<div class="card" id="start">
+  <h1>Hey Twinkle! ✨</h1>
+  <p>I have a little surprise for you...</p>
+  <button onclick="showWish()">Open Your Surprise 💌</button>
+</div>
+
+<div class="card" id="message">
+  <h1>🎂 Happy Birthday 🎂</h1>
+  <h1>Monalisha ❤️</h1>
+  <p>
+  Some people are special not because they do
+  something extraordinary, but simply because
+  they are who they are.
+  </p>
+  <p>
+  I hope your life is always filled with happiness,
+  love and beautiful moments.
+  May all your dreams come true and may you
+  always have a reason to smile.
+  </p>
+  <p>
+  No matter where life takes you, always stay
+  happy and keep being the wonderful person you are.
+  </p>
+  <h3>Keep Smiling, Twinkle! ❤️✨</h3>
+  <h2>🎈🎉🌸</h2>
+</div>
+
+<script>
+function showWish() {
+  document.getElementById("start").style.display="none";
+  document.getElementById("message").style.display="block";
+}
+</script>
+</body>
+</html>
