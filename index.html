@@ -1,76 +1,242 @@
+ 
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy Birthday Twinkle</title>
+<title>Happy Birthday Twinkle ❤️</title>
+
 <style>
+* { box-sizing: border-box; }
+
 body {
   margin: 0;
   min-height: 100vh;
   display: flex;
-  align-items: center;
   justify-content: center;
-  text-align: center;
+  align-items: center;
+  padding: 20px;
   font-family: Georgia, serif;
-  background: linear-gradient(135deg,#ffd6e7,#fff0d5,#e8ddff);
+  text-align: center;
   color: #773d60;
+  background: linear-gradient(135deg,#ffd6e7,#fff0d5,#e8ddff);
+  overflow-x: hidden;
 }
+
 .card {
-  background: #ffffffdf;
-  margin: 20px;
+  width: 100%;
+  max-width: 440px;
   padding: 30px 22px;
-  border-radius: 25px;
-  box-shadow: 0 10px 35px #ad699b44;
-  max-width: 430px;
+  border-radius: 28px;
+  background: #ffffffed;
+  box-shadow: 0 12px 40px #ad699b44;
+  position: relative;
+  z-index: 2;
 }
-h1 { color: #d84d8a; }
-p { line-height: 1.8; }
+
+h1 { color: #d84d8a; font-size: 32px; }
+p { line-height: 1.8; font-size: 17px; }
+
 button {
   background: #d84d8a;
   color: white;
-  border: 0;
-  padding: 14px 25px;
+  border: none;
+  padding: 13px 22px;
+  margin: 8px;
   border-radius: 30px;
-  font-size: 17px;
+  font-size: 16px;
+  cursor: pointer;
 }
+
 #message { display: none; }
+
+.cake {
+  font-size: 65px;
+  animation: bounce 1.5s infinite;
+}
+
+.heart {
+  position: fixed;
+  top: -30px;
+  animation: fall linear forwards;
+  z-index: 1;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes bounce {
+  50% { transform: translateY(-10px); }
+}
 </style>
 </head>
+
 <body>
+
 <div class="card" id="start">
   <h1>Hey Twinkle! ✨</h1>
   <p>I have a little surprise for you...</p>
-  <button onclick="showWish()">Open Your Surprise 💌</button>
+  <div class="cake">🎁</div>
+  <button onclick="showWish()">
+    Open Your Surprise 💌
+  </button>
 </div>
 
 <div class="card" id="message">
-  <h1>🎂 Happy Birthday 🎂</h1>
+  <div class="cake">🎂🎈</div>
+
+  <h1>Happy Birthday!</h1>
   <h1>Monalisha ❤️</h1>
+
   <p>
-  Some people are special not because they do
-  something extraordinary, but simply because
-  they are who they are.
+    Some people are special not because they do
+    something extraordinary, but simply because
+    they are who they are.
   </p>
+
   <p>
-  I hope your life is always filled with happiness,
-  love and beautiful moments.
-  May all your dreams come true and may you
-  always have a reason to smile.
+    I hope your life is always filled with happiness,
+    love and beautiful moments.
+    May all your dreams come true and may you
+    always have a reason to smile.
   </p>
+
   <p>
-  No matter where life takes you, always stay
-  happy and keep being the wonderful person you are.
+    No matter where life takes you, always stay
+    happy and keep being the wonderful person you are.
   </p>
+
   <h3>Keep Smiling, Twinkle! ❤️✨</h3>
-  <h2>🎈🎉🌸</h2>
+
+  <div style="font-size:35px">🌸💖🎉🌸</div>
+
+  <button onclick="toggleMusic()" id="musicButton">
+    🔊 Stop Music
+  </button>
+
+  <p style="font-size:14px">
+    Made with ❤️ by Debabrata
+  </p>
 </div>
 
 <script>
+let audioContext;
+let musicTimer;
+let musicPlaying = false;
+let nextNoteTime = 0;
+let noteIndex = 0;
+
+const melody = [
+  523.25,659.25,783.99,659.25,
+  587.33,698.46,880,698.46,
+  523.25,659.25,783.99,1046.50,
+  880,783.99,659.25,523.25
+];
+
+function playNote(freq,time,duration) {
+  const osc = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  osc.type = "sine";
+  osc.frequency.value = freq;
+
+  gain.gain.setValueAtTime(0.0001,time);
+  gain.gain.exponentialRampToValueAtTime(0.10,time+0.04);
+  gain.gain.exponentialRampToValueAtTime(0.0001,time+duration);
+
+  osc.connect(gain);
+  gain.connect(audioContext.destination);
+
+  osc.start(time);
+  osc.stop(time+duration);
+}
+
+function scheduleMusic() {
+  if (!musicPlaying) return;
+
+  while(nextNoteTime < audioContext.currentTime+0.5) {
+    let freq = melody[noteIndex % melody.length];
+
+    playNote(freq,nextNoteTime,0.32);
+
+    if(noteIndex % 4 === 0) {
+      playNote(freq/2,nextNoteTime,0.55);
+    }
+
+    nextNoteTime += 0.38;
+    noteIndex++;
+  }
+}
+
+function startMusic() {
+  const Engine = window.AudioContext || window.webkitAudioContext;
+
+  if(!Engine) {
+    alert("Audio not supported in this browser.");
+    return;
+  }
+
+  if(!audioContext) audioContext = new Engine();
+
+  audioContext.resume().then(() => {
+    if(musicPlaying) return;
+
+    musicPlaying = true;
+    nextNoteTime = audioContext.currentTime+0.1;
+
+    scheduleMusic();
+    musicTimer = setInterval(scheduleMusic,100);
+
+    document.getElementById("musicButton").innerText =
+      "🔇 Stop Music";
+  });
+}
+
+function stopMusic() {
+  musicPlaying = false;
+  clearInterval(musicTimer);
+
+  if(audioContext) audioContext.suspend();
+
+  document.getElementById("musicButton").innerText =
+    "🔊 Play Music";
+}
+
+function toggleMusic() {
+  if(musicPlaying) stopMusic();
+  else startMusic();
+}
+
 function showWish() {
-  document.getElementById("start").style.display="none";
-  document.getElementById("message").style.display="block";
+  document.getElementById("start").style.display = "none";
+  document.getElementById("message").style.display = "block";
+
+  startMusic();
+
+  const symbols = ["❤️","💖","✨","🌸","💕","🎉"];
+
+  for(let i=0;i<35;i++) {
+    const item = document.createElement("div");
+
+    item.className = "heart";
+    item.innerText =
+      symbols[Math.floor(Math.random()*symbols.length)];
+
+    item.style.left = Math.random()*100+"vw";
+    item.style.animationDuration = (4+Math.random()*5)+"s";
+    item.style.fontSize = (16+Math.random()*20)+"px";
+
+    document.body.appendChild(item);
+
+    setTimeout(() => item.remove(),10000);
+  }
 }
 </script>
+
 </body>
 </html>
